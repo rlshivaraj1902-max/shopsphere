@@ -16,3 +16,13 @@ def test_search_products_by_category_ids():
 
     categories = {product["category_id"] for product in products}
     assert categories.issubset({1, 2})
+
+
+def test_search_products_returns_all_matches_by_default():
+    response = client.get("/products/search")
+    limited_response = client.get("/products/search", params={"limit": 10})
+
+    assert response.status_code == 200
+    assert limited_response.status_code == 200
+    assert len(response.json()) >= len(limited_response.json())
+    assert len(response.json()) > 10

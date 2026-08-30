@@ -88,7 +88,7 @@ def search_products_by_category(
     min_price: float | None = None,
     max_price: float | None = None,
     skip: int = 0,
-    limit: int = 10,
+    limit: int | None = Query(default=None, ge=1),
     db: Session = Depends(get_db)
 ):
     query = db.query(Product)
@@ -114,7 +114,11 @@ def search_products_by_category(
             Product.price <= max_price
         )
 
-    return query.offset(skip).limit(limit).all()
+    query = query.offset(skip)
+    if limit is not None:
+        query = query.limit(limit)
+
+    return query.all()
 
 
 @router.get("/{product_id}", response_model=ProductResponse)
