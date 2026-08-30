@@ -39,6 +39,7 @@ def seed_database() -> None:
             "Books",
             "Beauty",
             "Groceries"
+            
         ]
 
         category_map = {}
