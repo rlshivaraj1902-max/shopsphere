@@ -48,10 +48,12 @@ def create_product(
 def get_products(
     search: str | None = None,
     category_id: int | None = None,
+    productId: list[int] | None = Query(default=None, description="One or many product IDs to fetch."),
+    productIds: list[int] | None = Query(default=None, description="Alternative alias for product IDs."),
     min_price: float | None = None,
     max_price: float | None = None,
-    skip: int = 0,      #Start from the first product by default
-    limit: int = 10,     #Return maximum 10 products by default.
+    skip: int = 0,
+    limit: int | None = Query(default=None, ge=1),
     db: Session = Depends(get_db)
 ):
     query = db.query(Product)
@@ -66,6 +68,12 @@ def get_products(
             Product.category_id == category_id
         )
 
+    product_ids = productId or productIds or []
+    if product_ids:
+        query = query.filter(
+            Product.id.in_(list(dict.fromkeys(product_ids)))
+        )
+
     if min_price is not None:
         query = query.filter(
             Product.price >= min_price
@@ -76,8 +84,11 @@ def get_products(
             Product.price <= max_price
         )
 
-    products = query.offset(skip).limit(limit).all()
-    return products
+    query = query.offset(skip)
+    if limit is not None:
+        query = query.limit(limit)
+
+    return query.all()
 
 
 @router.get("/search", response_model=list[ProductResponse])
@@ -85,6 +96,8 @@ def search_products_by_category(
     search: str | None = None,
     categoryId: list[int] | None = Query(default=None, description="One or many category IDs to fetch products from."),
     categoryIds: list[int] | None = Query(default=None, description="Alternative alias for category IDs."),
+    productId: list[int] | None = Query(default=None, description="One or many product IDs to fetch."),
+    productIds: list[int] | None = Query(default=None, description="Alternative alias for product IDs."),
     min_price: float | None = None,
     max_price: float | None = None,
     skip: int = 0,
@@ -102,6 +115,12 @@ def search_products_by_category(
     if category_ids:
         query = query.filter(
             Product.category_id.in_(list(dict.fromkeys(category_ids)))
+        )
+
+    product_ids = productId or productIds or []
+    if product_ids:
+        query = query.filter(
+            Product.id.in_(list(dict.fromkeys(product_ids)))
         )
 
     if min_price is not None:
