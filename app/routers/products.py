@@ -77,8 +77,44 @@ def get_products(
         )
 
     products = query.offset(skip).limit(limit).all()
-    return products    
+    return products
 
+
+@router.get("/search", response_model=list[ProductResponse])
+def search_products_by_category(
+    search: str | None = None,
+    categoryId: list[int] | None = Query(default=None, description="One or many category IDs to fetch products from."),
+    categoryIds: list[int] | None = Query(default=None, description="Alternative alias for category IDs."),
+    min_price: float | None = None,
+    max_price: float | None = None,
+    skip: int = 0,
+    limit: int = 10,
+    db: Session = Depends(get_db)
+):
+    query = db.query(Product)
+
+    if search:
+        query = query.filter(
+            Product.name.ilike(f"%{search}%")
+        )
+
+    category_ids = categoryId or categoryIds or []
+    if category_ids:
+        query = query.filter(
+            Product.category_id.in_(list(dict.fromkeys(category_ids)))
+        )
+
+    if min_price is not None:
+        query = query.filter(
+            Product.price >= min_price
+        )
+
+    if max_price is not None:
+        query = query.filter(
+            Product.price <= max_price
+        )
+
+    return query.offset(skip).limit(limit).all()
 
 
 @router.get("/{product_id}", response_model=ProductResponse)
