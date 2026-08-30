@@ -83,14 +83,14 @@ def seed_database() -> None:
                 {"name": "Yoga Mat", "description": "Non-slip exercise mat for yoga, stretching, and core workouts with stable cushioning.", "price": 39.99, "stock": 35, "image_url": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Running Water Bottle", "description": "Insulated stainless steel bottle that keeps drinks cool and supports active everyday routines.", "price": 22.00, "stock": 45, "image_url": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Resistance Bands", "description": "Set of durable bands for strength, recovery, and full-body training at home or outdoors.", "price": 19.99, "stock": 41, "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"},
-                {"name": "Fitness Tracker", "description": "Water-resistant tracker for steps, heart rate, sleep insights, and all-day movement goals.", "price": 57.00, "stock": 24, "image_url": "https://images.unsplash.com/photo-1576243340888-1f0d0d4774e3?auto=format&fit=crop&w=900&q=80"},
+                
                 {"name": "Gym Gloves", "description": "Comfortable gloves for weight training, grip support, and better control during workouts.", "price": 26.50, "stock": 28, "image_url": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"}
             ],
             "Books": [
                 {"name": "Python Programming Guide", "description": "Comprehensive beginner-to-advanced Python learning book with practical examples and coding exercises.", "price": 29.99, "stock": 12, "image_url": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Business Strategy Workbook", "description": "Action-oriented workbook that helps readers plan, prioritize, and execute effective strategies.", "price": 18.99, "stock": 15, "image_url": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Data Science Handbook", "description": "A practical introduction to data analysis, visualization, and turning insights into action.", "price": 35.99, "stock": 14, "image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"},
-                {"name": "Motivation Journal", "description": "Guided notebook for daily reflection, goal setting, and building productive habits.", "price": 12.75, "stock": 20, "image_url": "https://images.unsplash.com/photo-1517841905240-472988c2477d?auto=format&fit=crop&w=900&q=80"},
+                
                 {"name": "Novel Collection", "description": "A curated mix of bestselling fiction and character-driven stories for immersive reading time.", "price": 21.99, "stock": 19, "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"}
             ],
             "Beauty": [
@@ -101,7 +101,7 @@ def seed_database() -> None:
                 {"name": "Lip Balm Trio", "description": "Hydrating lip balm set with natural oils and vitamins for soft, nourished lips all day.", "price": 14.49, "stock": 38, "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"}
             ],
             "Groceries": [
-                {"name": "Organic Rice Pack", "description": "Premium quality rice for everyday meals, family dinners, and easy meal prep routines.", "price": 14.99, "stock": 60, "image_url": "https://images.unsplash.com/photo-1586201375761-83865001e31d?auto=format&fit=crop&w=900&q=80"},
+               
                 {"name": "Fresh Fruit Basket", "description": "Seasonal fruit selection packed for healthy snacking, breakfast, and vibrant daily nutrition.", "price": 19.99, "stock": 18, "image_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Olive Oil Bottle", "description": "Cold-pressed olive oil for cooking, dressings, and flavor-rich meals with wholesome quality.", "price": 16.49, "stock": 52, "image_url": "https://images.unsplash.com/photo-1474978528675-4a50a4508dc3?auto=format&fit=crop&w=900&q=80"},
                 {"name": "Granola Mix", "description": "Nutty breakfast mix with oats, seeds, and dried fruit for a crunchy, energizing start.", "price": 11.50, "stock": 63, "image_url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"},
