@@ -110,6 +110,15 @@ def seed_database() -> None:
         }
 
         existing_products = {product.name.strip().lower(): product for product in db.query(Product).all()}
+        product_name_to_image = {}
+        for category_name, products in product_catalog.items():
+            for item in products:
+                product_name_to_image[item["name"].strip().lower()] = item.get("image_url")
+
+        for product in db.query(Product).all():
+            image_url = product_name_to_image.get(product.name.strip().lower())
+            if image_url and not product.image_url:
+                product.image_url = image_url
 
         for category_name, products in product_catalog.items():
             category = category_map.get(category_name.strip().lower())
@@ -132,17 +141,7 @@ def seed_database() -> None:
                 if added >= add_count:
                     break
 
-                db.add(
-                    Product(
-                        name=item["name"],
-                        description=item["description"],
-                        image_url=item.get("image_url"),
-                        price=item["price"],
-                        stock=item["stock"],
-                        category_id=category.id
-                    )
-                )
-                existing_products[item_name] = Product(
+                new_product = Product(
                     name=item["name"],
                     description=item["description"],
                     image_url=item.get("image_url"),
@@ -150,6 +149,8 @@ def seed_database() -> None:
                     stock=item["stock"],
                     category_id=category.id
                 )
+                db.add(new_product)
+                existing_products[item_name] = new_product
                 added += 1
 
         db.commit()
