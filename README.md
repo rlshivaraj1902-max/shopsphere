@@ -265,13 +265,16 @@ cd shopsphere
 
 # python -m venv venv
 
-================================================================ 3. Activate the virtual environment
+================================================================
+3. Activate the virtual environment
 
 Windows PowerShell
 venv\Scripts\Activate.ps1
-========================================================= 4. Install dependencies
+=========================================================
+4. Install dependencies
 pip install -r requirements.txt
-==================================================== 5. Configure environment variables
+====================================================
+ 5. Configure environment variables
 
 Create a .env file in the project root:
 
