@@ -17,6 +17,7 @@ class Product(Base):
 
     price = Column(Float, nullable=False)
 
+
     stock = Column(Integer, nullable=False)   #This represents how many items are available.
 
     category_id = Column(              #This is our foreign key
